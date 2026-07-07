@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OVA · Texto Descriptivo · UNAD</title>
+    <!-- Fuentes premium -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ===== RESET Y VARIABLES ===== */
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --unad-green: #0f7b3a;
+            --unad-green-light: #2d9b5e;
+            --unad-orange: #e67e22;
+            --unad-orange-light: #f39c12;
+            --unad-dark: #0f1a2b;
+            --unad-card-bg: rgba(255,255,255,0.04);
+            --unad-border: rgba(255,255,255,0.08);
+            --shadow-premium: 0 20px 60px rgba(0,0,0,0.5);
+            --radius-premium: 20px;
+            --transition: all 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--unad-dark);
+            color: #eef2f7;
+            min-height: 100vh;
+            line-height: 1.7;
+            background-image: radial-gradient(circle at 20% 30%, rgba(15,123,58,0.08) 0%, transparent 60%),
+                              radial-gradient(circle at 80% 70%, rgba(230,126,34,0.06) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+        h1,h2,h3 { font-weight: 700; letter-spacing: -0.02em; }
+        .container { max-width: 1280px; margin:0 auto; padding:0 24px; }
+        .glass-card {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--unad-border);
+            border-radius: var(--radius-premium);
+            box-shadow: var(--shadow-premium);
+            transition: var(--transition);
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255,255,255,0.07);
+            border-color: rgba(255,255,255,0.15);
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--unad-green), var(--unad-green-light));
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(15,123,58,0.3);
+        }
+        .btn-primary:hover { transform: scale(1.04); box-shadow: 0 12px 32px rgba(15,123,58,0.5); }
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--unad-orange), var(--unad-orange-light));
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(230,126,34,0.3);
+        }
+        .btn-secondary:hover { transform: scale(1.04); box-shadow: 0 12px 32px rgba(230,126,34,0.5); }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.2);
+            color: #eef2f7;
+        }
+        .btn-outline:hover { background: rgba(255,255,255,0.05); border-color: var(--unad-green-light); color: var(--unad-green-light); }
+        .btn-danger { background: #c0392b; color:#fff; }
+        .btn-danger:hover { background: #e74c3c; transform: scale(1.04); }
+        .btn:disabled { opacity:0.4; cursor:not-allowed; transform:none !important; box-shadow:none !important; }
+        .screen { display:none; animation: fadeSlide 0.6s ease; }
+        .screen.active { display:block; }
+        @keyframes fadeSlide { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+        .header {
+            background: rgba(15,26,43,0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: sticky;
+            top:0; z-index:100;
+        }
+        .header .container { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+        .header h1 {
+            font-size:1.8rem; font-weight:800;
+            background: linear-gradient(135deg, #f1c40f, var(--unad-orange));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .header h1 i { -webkit-text-fill-color: initial; color: var(--unad-orange); }
+        .header .user-badge {
+            background: rgba(255,255,255,0.08);
+            padding: 8px 24px;
+            border-radius: 60px;
+            color: #eef2f7;
+            font-weight:600; font-size:0.9rem;
+            border:1px solid rgba(255,255,255,0.06);
+            backdrop-filter: blur(4px);
+        }
+        .form-group { margin-bottom:20px; }
+        .form-group label { display:block; font-weight:600; margin-bottom:6px; color:#b0c4d9; font-size:0.9rem; letter-spacing:0.3px; }
+        .form-group input, .form-group select {
+            width:100%; padding:14px 18px;
+            border:1px solid rgba(255,255,255,0.1);
+            border-radius:12px;
+            font-size:1rem;
+            transition:var(--transition);
+            background:rgba(255,255,255,0.04);
+            color:#eef2f7;
+            font-family:'Inter',sans-serif;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--unad-green-light);
+            outline:none;
+            box-shadow: 0 0 0 4px rgba(45,155,94,0.2);
+            background:rgba(255,255,255,0.07);
+        }
+        .form-group input::placeholder { color:rgba(255,255,255,0.3); }
+        .form-group select option { background: var(--unad-dark); color: #eef2f7; }
+        .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+        .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+        .question-box {
+            background: rgba(255,255,255,0.03);
+            border-radius:16px;
+            padding:24px 28px;
+            margin-bottom:24px;
+            border-left:6px solid var(--unad-orange);
+            transition: var(--transition);
+        }
+        .question-box:hover { background: rgba(255,255,255,0.06); }
+        .options-grid { display:grid; gap:12px; margin:16px 0; }
+        .option-btn {
+            background: rgba(255,255,255,0.04);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:14px;
+            padding:16px 20px;
+            text-align:left;
+            font-size:1rem;
+            cursor:pointer;
+            transition:var(--transition);
+            color:#eef2f7;
+            font-family:'Inter',sans-serif;
+        }
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--unad-green-light);
+            background: rgba(45,155,94,0.1);
+            transform:translateX(6px);
+        }
+        .option-btn.correct { border-color:var(--unad-green-light); background:rgba(45,155,94,0.2); color:#b8f0c0; }
+        .option-btn.wrong { border-color:#e74c3c; background:rgba(231,76,60,0.15); color:#f5b7b1; }
+        .option-btn:disabled { cursor:default; opacity:0.7; }
+        .timer-bar { height:4px; background:rgba(255,255,255,0.06); border-radius:4px; margin:16px 0; overflow:hidden; }
+        .timer-bar .fill { height:100%; background:linear-gradient(90deg, var(--unad-green), var(--unad-orange)); transition:width 1s linear; border-radius:4px; }
+        .dashboard-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+        .chart-container { background:rgba(255,255,255,0.03); border-radius:var(--radius-premium); padding:20px; border:1px solid rgba(255,255,255,0.05); }
+        .chart-container canvas { width:100% !important; height:auto !important; max-height:200px; }
+        .table-wrap { overflow-x:auto; }
+        table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+        th { background:rgba(255,255,255,0.06); color:#b0c4d9; padding:14px 16px; text-align:left; font-weight:600; text-transform:uppercase; font-size:0.75rem; letter-spacing:0.5px; }
+        td { padding:12px 16px; border-bottom:1px solid rgba(255,255,255,0.04); }
+        tr:hover td { background:rgba(255,255,255,0.03); }
+        #fraud-overlay {
+            position:fixed; top:0; left:0; width:100%; height:100%;
+            background:rgba(0,0,0,0.92);
+            display:none;
+            justify-content:center; align-items:center;
+            z-index:99999;
+            backdrop-filter:blur(12px);
+        }
+        #fraud-overlay.visible { display:flex; }
+        #fraud-overlay .box {
+            background:rgba(255,255,255,0.05);
+            backdrop-filter:blur(20px);
+            border:1px solid rgba(231,76,60,0.3);
+            padding:48px;
+            border-radius:32px;
+            max-width:480px;
+            text-align:center;
+            box-shadow:0 40px 80px rgba(0,0,0,0.6);
+        }
+        #fraud-overlay h2 { color:#e74c3c; font-size:2rem; margin-bottom:12px; }
+        #fraud-overlay .penalty-count { font-size:2.4rem; font-weight:800; color:var(--unad-orange); }
+        .filter-bar { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:24px; }
+        .filter-bar select {
+            padding:10px 16px; border-radius:12px;
+            border:1px solid rgba(255,255,255,0.1);
+            background:rgba(255,255,255,0.04);
+            color:#eef2f7;
+            font-family:'Inter',sans-serif;
+            min-width:150px;
+        }
+        .filter-bar select:focus { outline:none; border-color:var(--unad-green-light); }
+        .kpi-card {
+            background:rgba(255,255,255,0.03);
+            border:1px solid rgba(255,255,255,0.05);
+            border-radius:var(--radius-premium);
+            padding:20px;
+            text-align:center;
+            transition:var(--transition);
+        }
+        .kpi-card:hover { background:rgba(255,255,255,0.06); }
+        .kpi-card .number {
+            font-size:2.4rem; font-weight:800;
+            background:linear-gradient(135deg, var(--unad-green-light), var(--unad-orange));
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+        }
+        .kpi-card .label { font-size:0.85rem; opacity:0.7; margin-top:4px; }
+        .credits {
+            background:rgba(15,26,43,0.85);
+            backdrop-filter:blur(12px);
+            -webkit-backdrop-filter:blur(12px);
+            padding:32px 0;
+            margin-top:60px;
+            border-top:1px solid rgba(255,255,255,0.08);
+            text-align:center;
+        }
+        .credits .logo {
+            font-size:2.2rem;
+            font-weight:800;
+            background:linear-gradient(135deg, #f1c40f, var(--unad-orange));
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
+        .credits .info { font-size:0.9rem; opacity:0.8; margin-top:6px; }
+        .credits .info strong { opacity:1; color:#eef2f7; }
+        .credits .info .highlight { color:var(--unad-orange); font-weight:600; }
+        .credits .divider { width:80px; height:2px; margin:12px auto; background:linear-gradient(90deg, var(--unad-green), var(--unad-orange)); border-radius:2px; }
+        .badge {
+            display:inline-block; padding:4px 14px; border-radius:60px;
+            font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;
+        }
+        .badge-green { background:rgba(45,155,94,0.2); color:#b8f0c0; border:1px solid rgba(45,155,94,0.2); }
+        .badge-orange { background:rgba(230,126,34,0.2); color:#f5cba7; border:1px solid rgba(230,126,34,0.2); }
+        .badge-red { background:rgba(231,76,60,0.2); color:#f5b7b1; border:1px solid rgba(231,76,60,0.2); }
+        @media (max-width:768px) { .grid-2,.grid-3,.dashboard-grid { grid-template-columns:1fr; } .header h1 { font-size:1.3rem; } .container { padding:0 16px; } .glass-card { padding:20px !important; } }
+        ::-webkit-scrollbar { width:8px; }
+        ::-webkit-scrollbar-track { background:var(--unad-dark); }
+        ::-webkit-scrollbar-thumb { background:var(--unad-green-light); border-radius:8px; }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    OVERLAY DE FRAUDE
+    ============================================================ -->
+    <div id="fraud-overlay">
+        <div class="box">
+            <h2><i class="fas fa-shield-alt" style="margin-right:12px;"></i>ALERTA DE FRAUDE</h2>
+            <p style="color:#b0c4d9; margin:12px 0;">Has cambiado de pestaña, minimizado la ventana o intentado copiar información.</p>
+            <p>Penalizaciones acumuladas: <span class="penalty-count" id="penalty-count-overlay">0</span></p>
+            <p style="margin-top:12px; font-size:0.9rem; color:#95a5a6;">Cada infracción resta <strong>5 puntos</strong> en la nota final.</p>
+            <button class="btn btn-danger" onclick="cerrarOverlay()" style="margin-top:24px;"><i class="fas fa-check"></i> Aceptar y continuar</button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    HEADER GLOBAL
+    ============================================================ -->
+    <header class="header">
+        <div class="container">
+            <h1><i class="fas fa-pen-fancy"></i> OVA · Texto Descriptivo</h1>
+            <div class="user-badge" id="header-user"><i class="fas fa-user-circle"></i> Bienvenido</div>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    PANTALLA DE INICIO (ROL)
+    ============================================================ -->
+    <div id="screen-role" class="screen active">
+        <div class="container" style="padding-top:80px; padding-bottom:80px;">
+            <div class="glass-card" style="max-width:600px; margin:0 auto; padding:48px 40px; text-align:center;">
+                <h2 style="font-size:2.6rem; background:linear-gradient(135deg, #f1c40f, var(--unad-orange)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Módulo 4</h2>
+                <p style="font-size:1.2rem; opacity:0.8; margin:16px 0 32px;">El Texto Descriptivo · Teoría y práctica</p>
+                <div style="display:flex; flex-direction:column; gap:16px;">
+                    <button class="btn btn-primary" onclick="mostrarRegistro('estudiante')" style="width:100%;"><i class="fas fa-user-graduate"></i> Soy Estudiante</button>
+                    <button class="btn btn-secondary" onclick="mostrarRegistro('docente')" style="width:100%;"><i class="fas fa-chalkboard-teacher"></i> Soy Docente</button>
+                </div>
+                <p style="margin-top:32px; font-size:0.85rem; opacity:0.5;">Sistema de seguimiento y evaluación · UNAD</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    PANTALLA REGISTRO ESTUDIANTE
+    ============================================================ -->
+    <div id="screen-registro-estudiante" class="screen">
+        <div class="container" style="padding-top:40px; padding-bottom:60px;">
+            <div class="glass-card" style="max-width:700px; margin:0 auto; padding:40px;">
+                <h2 style="color:var(--unad-green-light);"><i class="fas fa-pen"></i> Registro de Estudiante</h2>
+                <p style="opacity:0.7; margin-bottom:24px;">Completa todos los campos para iniciar tu evaluación.</p>
+                <form id="form-estudiante" onsubmit="registrarEstudiante(event)">
+                    <div class="grid-2">
+                        <div class="form-group"><label>Nombres</label><input type="text" id="est-nombres" required placeholder="María José"></div>
+                        <div class="form-group"><label>Apellidos</label><input type="text" id="est-apellidos" required placeholder="Pérez Gómez"></div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group"><label>Grado</label><select id="est-grado" required><option value="">Seleccionar</option><option value="10°">10°</option><option value="11°">11°</option></select></div>
+                        <div class="form-group"><label>Género</label><select id="est-genero" required><option value="">Seleccionar</option><option value="Masculino">Masculino</option><option value="Femenino">Femenino</option></select></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Institución Educativa</label>
+                        <select id="est-institucion" required>
+                            <option value="">Seleccionar</option>
+                            <option value="IE LA LIBERTAD">IE LA LIBERTAD</option>
+                            <option value="IE LA LIBERTAD NOCTURNA">IE LA LIBERTAD NOCTURNA</option>
+                            <option value="IERJAS-EL PLACER">IERJAS-EL PLACER</option>
+                            <option value="IER EL CAIRO">IER EL CAIRO</option>
+                            <option value="IE VALLE DEL GUAMUEZ">IE VALLE DEL GUAMUEZ</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full" style="margin-top:8px;"><i class="fas fa-check-circle"></i> Iniciar evaluación</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    PANTALLA REGISTRO DOCENTE
+    ============================================================ -->
+    <div id="screen-registro-docente" class="screen">
+        <div class="container" style="padding-top:40px; padding-bottom:60px;">
+            <div class="glass-card" style="max-width:600px; margin:0 auto; padding:40px;">
+                <h2 style="color:var(--unad-orange);"><i class="fas fa-chalkboard-teacher"></i> Registro de Docente</h2>
+                <p style="opacity:0.7; margin-bottom:24px;">Ingresa tus datos para acceder al panel de seguimiento.</p>
+                <form id="form-docente" onsubmit="registrarDocente(event)">
+                    <div class="form-group"><label>Nombre completo</label><input type="text" id="doc-nombre" required placeholder="Carlos Alberto Rodríguez"></div>
+                    <div class="form-group"><label>Correo institucional UNAD</label><input type="email" id="doc-correo" required placeholder="carlos.rodriguez@unad.edu.co" pattern=".+@unad\.edu\.co$"></div>
+                    <button type="submit" class="btn btn-secondary w-full"><i class="fas fa-lock-open"></i> Acceder al panel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    PANTALLA PANEL ESTUDIANTE
+    ============================================================ -->
+    <div id="screen-panel-estudiante" class="screen">
+        <div class="container" style="padding-top:30px; padding-bottom:60px;">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+                <h2 style="color:var(--unad-green-light);"><i class="fas fa-tasks"></i> Mis Actividades</h2>
+                <button class="btn btn-outline" onclick="cerrarSesion()"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</button>
+            </div>
+            <p style="opacity:0.7; margin-bottom:24px;">Completa las 10 actividades. Cada una tiene <strong>2 intentos</strong> máximos y <strong>6 minutos</strong> de duración.</p>
+            <div id="actividades-lista" class="grid-3">
+                <!-- Generado dinámicamente -->
+            </div>
+            <div id="resultado-estudiante" class="mt-32"></div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    PANTALLA ACTIVIDAD (EXAMEN)
+    ============================================================ -->
+    <div id="screen-actividad" class="screen">
+        <div class="container" style="padding-top:20px; padding-bottom:60px;">
+            <div class="glass-card" style="padding:32px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                    <h2 id="act-titulo" style="color:var(--unad-green-light);"><i class="fas fa-pencil-alt"></i> Actividad 1</h2>
+                    <div style="display:flex; gap:20px; align-items:center; font-weight:600;">
+                        <span><i class="fas fa-clock"></i> <span id="act-timer">06:00</span></span>
+                        <span style="color:#e74c3c;"><i class="fas fa-ban"></i> <span id="act-penalty">0</span></span>
+                        <span class="badge badge-orange" id="act-intento-label">Intento 1/2</span>
+                    </div>
+                </div>
+                <div class="timer-bar"><div class="fill" id="act-progress" style="width:100%;"></div></div>
+                <div id="act-preguntas"></div>
+                <div style="display:flex; gap:16px; margin-top:24px; flex-wrap:wrap;">
+                    <button class="btn btn-primary" onclick="enviarActividad()"><i class="fas fa-paper-plane"></i> Enviar respuestas</button>
+                    <button class="btn btn-outline" onclick="salirActividad()"><i class="fas fa-times"></i> Salir sin guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    PANTALLA PANEL DOCENTE
+    ============================================================ -->
+    <div id="screen-panel-docente" class="screen">
+        <div class="container" style="padding-top:30px; padding-bottom:60px;">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+                <h2 style="color:var(--unad-orange);"><i class="fas fa-chart-pie"></i> Panel de Seguimiento Docente</h2>
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                    <button class="btn btn-secondary" onclick="exportarNotas()"><i class="fas fa-file-export"></i> Reportar Notas</button>
+                    <button class="btn btn-outline" onclick="cerrarSesion()"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</button>
+                </div>
+            </div>
+            <p style="opacity:0.7; margin-bottom:20px;">Visualiza el rendimiento de todos los estudiantes, filtra por institución y grado.</p>
+            <div class="filter-bar">
+                <select id="filtro-institucion" onchange="actualizarDashboard()">
+                    <option value="Todas">Todas las instituciones</option>
+                    <option value="IE LA LIBERTAD">IE LA LIBERTAD</option>
+                    <option value="IE LA LIBERTAD NOCTURNA">IE LA LIBERTAD NOCTURNA</option>
+                    <option value="IERJAS-EL PLACER">IERJAS-EL PLACER</option>
+                    <option value="IER EL CAIRO">IER EL CAIRO</option>
+                    <option value="IE VALLE DEL GUAMUEZ">IE VALLE DEL GUAMUEZ</option>
+                </select>
+                <select id="filtro-grado" onchange="actualizarDashboard()">
+                    <option value="Todos">Todos los grados</option>
+                    <option value="10°">10°</option>
+                    <option value="11°">11°</option>
+                </select>
+                <select id="filtro-genero" onchange="actualizarDashboard()">
+                    <option value="Todos">Todos los géneros</option>
+                    <option value="Masculino">Masculino</option>
+                    <option value="Femenino">Femenino</option>
+                </select>
+                <button class="btn btn-primary" onclick="actualizarDashboard()" style="padding:10px 24px;"><i class="fas fa-filter"></i> Aplicar</button>
+            </div>
+            <div class="grid-3" id="kpi-container">
+                <div class="kpi-card"><div class="number" id="kpi-estudiantes">0</div><div class="label">Estudiantes</div></div>
+                <div class="kpi-card"><div class="number" id="kpi-promedio">0.0</div><div class="label">Promedio general</div></div>
+                <div class="kpi-card"><div class="number" id="kpi-aprobados">0%</div><div class="label">Aprobación (≥3.0)</div></div>
+            </div>
+            <div class="dashboard-grid mt-24">
+                <div class="chart-container"><h3 style="font-size:1rem; opacity:0.8; margin-bottom:12px;"><i class="fas fa-building"></i> Rendimiento por Institución</h3><canvas id="chart-institucion" height="150"></canvas></div>
+                <div class="chart-container"><h3 style="font-size:1rem; opacity:0.8; margin-bottom:12px;"><i class="fas fa-graduation-cap"></i> Rendimiento por Grado</h3><canvas id="chart-grado" height="150"></canvas></div>
+                <div class="chart-container"><h3 style="font-size:1rem; opacity:0.8; margin-bottom:12px;"><i class="fas fa-venus-mars"></i> Rendimiento por Género</h3><canvas id="chart-genero" height="150"></canvas></div>
+                <div class="chart-container"><h3 style="font-size:1rem; opacity:0.8; margin-bottom:12px;"><i class="fas fa-chart-bar"></i> Distribución de Notas</h3><canvas id="chart-distribucion" height="150"></canvas></div>
+            </div>
+            <div class="glass-card mt-32" style="padding:24px;">
+                <h3><i class="fas fa-list-ul"></i> Listado de estudiantes</h3>
+                <div class="table-wrap">
+                    <table id="tabla-estudiantes">
+                        <thead><tr><th>Estudiante</th><th>Institución</th><th>Grado</th><th>Género</th><th>Act.1</th><th>Act.2</th><th>Act.3</th><th>Act.4</th><th>Act.5</th><th>Act.6</th><th>Act.7</th><th>Act.8</th><th>Act.9</th><th>Act.10</th><th>Promedio</th><th>Penaliz.</th><th>Acción</th></tr></thead>
+                        <tbody id="tbody-estudiantes"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="informe-estudiante" class="glass-card mt-24 hidden" style="padding:32px;">
+                <h3 style="color:var(--unad-orange);"><i class="fas fa-file-alt"></i> Informe Cuantitativo del Estudiante</h3>
+                <div id="informe-contenido"></div>
+                <button class="btn btn-outline mt-16" onclick="document.getElementById('informe-estudiante').classList.add('hidden')"><i class="fas fa-times"></i> Cerrar informe</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    CRÉDITOS AMPLIADOS
+    ============================================================ -->
+    <div class="credits">
+        <div class="container">
+            <div class="logo"><i class="fas fa-graduation-cap"></i> UNAD</div>
+            <div class="divider"></div>
+            <div class="info">
+                <strong>Universidad Nacional Abierta y a Distancia</strong>
+            </div>
+            <div class="info">
+                Vicerrectoría de Inclusión Social para el Desarrollo Regional y Proyección Comunitaria <strong>(VIDER)</strong>
+            </div>
+            <div class="info">
+                <strong>PAEBM</strong> · Programa de Alfabetización, Educación Básica y Media para Jóvenes y Adultos
+            </div>
+            <div class="info">
+                <strong>SISSU</strong> · Sistema de Servicio Social Unadista
+            </div>
+            <div class="info">
+                <strong>SINEP</strong> · Sistema Nacional de Educación Permanente
+            </div>
+            <div class="info">
+                <strong>PIC-ET</strong> · Plan Integral de Cobertura con Enfoque Integral
+            </div>
+            <div class="divider"></div>
+            <div class="info">
+                <span class="highlight">Docente:</span> Stiven Eduardo T. Bermúdez
+            </div>
+            <div class="info">
+                <span class="highlight">UDR-ZONA SUR</span> · Valle del Guamuez
+            </div>
+            <div class="info">
+                <span class="highlight">Año 2026</span>
+            </div>
+            <div class="divider"></div>
+            <div class="info" style="font-size:0.8rem; opacity:0.6;">
+                <i class="fas fa-palette"></i> Psicología del color UNAD · <span style="color:var(--unad-green-light);">Verde</span> (aprendizaje) · <span style="color:var(--unad-orange);">Naranja</span> (energía)
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // ============================================================
+    //  DATOS DE ACTIVIDADES (10 actividades, 5 preguntas c/u)
+    //  Basadas en el Módulo 4: Texto Descriptivo
+    // ============================================================
+    const ACTIVIDADES = [
+        { id:1, titulo:'Reto 1: ¿Qué es describir?', preguntas:[
+            { pregunta:'¿Cuál es la definición más completa de describir según el módulo?',
+              opciones:['Enumerar características de un objeto','Explicar detalladamente las características de personas, animales, lugares, objetos o sentimientos para crear una imagen mental','Contar una historia sobre un lugar','Dar instrucciones para hacer algo'],
+              correcta:1 },
+            { pregunta:'Desde la retórica clásica, describir es "pintar con palabras". ¿Qué implica esto?',
+              opciones:['Usar solo adjetivos','Evocar la presencia de un ser o cosa mediante el lenguaje','Dibujar un retrato','Escribir un poema'],
+              correcta:1 },
+            { pregunta:'Según Parra (1996), ¿cuál es la intención comunicativa de los textos descriptivos?',
+              opciones:['Narrar eventos','Representar lingüísticamente la imagen de un objeto o proceso','Persuadir al lector','Dar órdenes'],
+              correcta:1 },
+            { pregunta:'¿Qué función cumple la descripción como herramienta verbal?',
+              opciones:['Sirve para ocultar información','Funciona como puente entre la percepción visual y la linealidad del lenguaje','Es solo un recurso literario','No tiene utilidad práctica'],
+              correcta:1 },
+            { pregunta:'¿Cuál de las siguientes NO es una característica de la descripción?',
+              opciones:['Representar la realidad','Crear una imagen mental','Argumentar una tesis','Seleccionar rasgos significativos'],
+              correcta:2 }
+        ]},
+        { id:2, titulo:'Reto 2: Clases de descripción según el objeto', preguntas:[
+            { pregunta:'La descripción de un paisaje real se denomina:',
+              opciones:['Cronografía','Topografía','Prosopografía','Etopeya'],
+              correcta:1 },
+            { pregunta:'¿Qué clase de descripción se centra en los rasgos físicos de una persona?',
+              opciones:['Etopeya','Retrato','Prosopografía','Caricatura'],
+              correcta:2 },
+            { pregunta:'La etopeya describe:',
+              opciones:['El aspecto físico','Las cualidades morales, carácter o costumbres','Un momento histórico','Un lugar'],
+              correcta:1 },
+            { pregunta:'¿Cómo se denomina la combinación de prosopografía y etopeya?',
+              opciones:['Caricatura','Retrato','Cronografía','Topografía'],
+              correcta:1 },
+            { pregunta:'La caricatura se caracteriza por:',
+              opciones:['Describir con precisión','Deformar rasgos con intención irónica o humorística','Describir el carácter','Describir un ambiente'],
+              correcta:1 }
+        ]},
+        { id:3, titulo:'Reto 3: Descripción objetiva vs subjetiva', preguntas:[
+            { pregunta:'¿Qué caracteriza a la descripción objetiva o técnica?',
+              opciones:['Uso de metáforas','Realismo, rigor y precisión, sin manifestar emociones','Expresión de sentimientos','Lenguaje embellecido'],
+              correcta:1 },
+            { pregunta:'¿Qué tipo de descripción utiliza figuras retóricas como metáforas y comparaciones?',
+              opciones:['Objetiva','Técnica','Subjetiva o literaria','Científica'],
+              correcta:2 },
+            { pregunta:'En una descripción subjetiva, ¿qué papel juega el emisor?',
+              opciones:['Es neutral','Refleja su sensibilidad y emociones','Solo registra datos','Ignora el contexto'],
+              correcta:1 },
+            { pregunta:'¿Cuál de los siguientes es un ejemplo de descripción objetiva?',
+              opciones:['El atardecer pintaba el cielo de tonos dorados','El edificio mide 50 metros de altura y tiene 10 pisos','El viento susurraba entre los árboles','La ciudad dormía bajo la luna'],
+              correcta:1 },
+            { pregunta:'¿Qué elemento distingue a la descripción subjetiva de la objetiva?',
+              opciones:['La precisión de los datos','La intervención personal del emisor','El uso de números','La falta de adjetivos'],
+              correcta:1 }
+        ]},
+        { id:4, titulo:'Reto 4: Estructura de Adam (anclaje, aspectualización, etc.)', preguntas:[
+            { pregunta:'En el modelo de Adam, ¿qué operación establece el tema o título de la descripción?',
+              opciones:['Aspectualización','Anclaje','Puesta en relación','Tematización'],
+              correcta:1 },
+            { pregunta:'¿Qué operación consiste en distinguir las partes y propiedades del objeto?',
+              opciones:['Anclaje','Aspectualización','Puesta en relación','Tematización'],
+              correcta:1 },
+            { pregunta:'¿Qué función cumple la "puesta en relación" en el modelo de Adam?',
+              opciones:['Establecer el tema','Distinguir partes','Situar el objeto en tiempo y lugar o establecer analogías','Convertir un rasgo en nuevo tema'],
+              correcta:2 },
+            { pregunta:'La tematización permite:',
+              opciones:['Cerrar la descripción','Expandir el texto convirtiendo cualquier rasgo en nuevo tema','Introducir el título','Enumerar características'],
+              correcta:1 },
+            { pregunta:'¿Cuál es el orden correcto de las operaciones de Adam?',
+              opciones:['Anclaje, Aspectualización, Puesta en relación, Tematización','Aspectualización, Anclaje, Tematización, Puesta en relación','Puesta en relación, Anclaje, Aspectualización, Tematización','Tematización, Anclaje, Aspectualización, Puesta en relación'],
+              correcta:0 }
+        ]},
+        { id:5, titulo:'Reto 5: Organización espacial y perspectiva', preguntas:[
+            { pregunta:'En la organización "desde un lugar fijo", ¿qué orden se puede seguir?',
+              opciones:['De lo más lejano a lo más cercano','De arriba abajo, de izquierda a derecha, de lo general a lo particular','Al azar','Solo de cerca a lejos'],
+              correcta:1 },
+            { pregunta:'¿Qué es la organización cinematográfica o "travelling"?',
+              opciones:['Describir desde un punto fijo','Desplazar la mirada como una cámara que se mueve','Describir imágenes simultáneas','No existe tal concepto'],
+              correcta:1 },
+            { pregunta:'¿Qué son las imágenes simultáneas en la descripción?',
+              opciones:['Captar elementos que ocurren al mismo tiempo','Describir una secuencia temporal','Mostrar un objeto desde varios ángulos','Ninguna de las anteriores'],
+              correcta:0 },
+            { pregunta:'Si se describe un salón de clases desde la puerta hacia el fondo, ¿qué tipo de organización se usa?',
+              opciones:['Travelling','Desde un lugar fijo con orden espacial','Imágenes simultáneas','No se puede determinar'],
+              correcta:1 },
+            { pregunta:'¿Cuál de los siguientes es un ejemplo de organización en "travelling"?',
+              opciones:['Describir una mesa de izquierda a derecha','Describir un jardín mientras se camina por sus senderos','Describir el cielo y luego el mar','Describir una persona de pies a cabeza'],
+              correcta:1 }
+        ]},
+        { id:6, titulo:'Reto 6: Identificación de tipos de descripción', preguntas:[
+            { pregunta:'¿Qué tipo de descripción se usa para caracterizar a un personaje histórico destacando su influencia y legado?',
+              opciones:['Topografía','Prosopografía','Etopeya','Retrato'],
+              correcta:2 },
+            { pregunta:'¿Cuál de los siguientes textos es predominantemente descriptivo?',
+              opciones:['Un cuento de terror','La ficha técnica de un producto','Un debate político','Una receta de cocina'],
+              correcta:1 },
+            { pregunta:'¿Qué clase de descripción se emplea al narrar cómo era la vestimenta en la época colonial?',
+              opciones:['Cronografía','Topografía','Prosopografía','Caricatura'],
+              correcta:0 },
+            { pregunta:'¿Qué tipo de descripción utiliza el autor para ridiculizar a un personaje político?',
+              opciones:['Retrato','Caricatura','Etopeya','Prosopografía'],
+              correcta:1 },
+            { pregunta:'La descripción de un bosque con sus árboles, ríos y animales es un ejemplo de:',
+              opciones:['Cronografía','Topografía','Prosopografía','Etopeya'],
+              correcta:1 }
+        ]},
+        { id:7, titulo:'Reto 7: La descripción en la vida cotidiana y académica', preguntas:[
+            { pregunta:'¿Cuál es un beneficio de la descripción en la vida real?',
+              opciones:['Permite actuar lingüísticamente en contextos sociales','Ayuda a ocultar información','No tiene utilidad práctica','Solo sirve para escribir poesía'],
+              correcta:0 },
+            { pregunta:'¿Cómo contribuye la descripción al desarrollo de la imaginación?',
+              opciones:['Limitando la creatividad','Permitiendo "pintar con palabras" y estimular la sensibilidad estética','Impidiendo la expresión de emociones','No tiene relación con la imaginación'],
+              correcta:1 },
+            { pregunta:'En el ámbito universitario, la descripción fortalece:',
+              opciones:['La competencia comunicativa, interpretación y análisis','La habilidad para memorizar datos','La capacidad de copiar textos','Ninguna de las anteriores'],
+              correcta:0 },
+            { pregunta:'¿Qué problema léxico combate el estudio de la descripción?',
+              opciones:['El uso excesivo de tecnicismos','La pobreza léxica, usando verbos genéricos como ser, estar, haber, tener','La falta de conectores','El abuso de extranjerismos'],
+              correcta:1 },
+            { pregunta:'¿Por qué la descripción es fundamental en la investigación científica?',
+              opciones:['Porque permite presentar rasgos característicos con claridad, rigor y objetividad','Porque ayuda a inventar datos','Porque reemplaza el método científico','Porque es más fácil de redactar'],
+              correcta:0 }
+        ]},
+        { id:8, titulo:'Reto 8: Análisis de fragmentos descriptivos', preguntas:[
+            { pregunta:'Lee el fragmento: "El anciano tenía el rostro surcado de arrugas profundas, sus ojos grises reflejaban una sabiduría serena y sus manos callosas contaban historias de trabajo duro." ¿Qué tipo de descripción predomina?',
+              opciones:['Topografía','Cronografía','Prosopografía y etopeya (retrato)','Caricatura'],
+              correcta:2 },
+            { pregunta:'"La plaza era amplia, con una fuente en el centro y bancos de madera alrededor. Los árboles de naranjo perfumaban el aire." ¿Qué clase de descripción es?',
+              opciones:['Topografía','Cronografía','Prosopografía','Etopeya'],
+              correcta:0 },
+            { pregunta:'"Sus ojos eran dos luceros que iluminaban la noche." Esta frase utiliza:',
+              opciones:['Descripción objetiva','Metáfora, propia de la descripción subjetiva','Datos numéricos','Lenguaje técnico'],
+              correcta:1 },
+            { pregunta:'El siguiente texto: "El siglo XVIII se caracterizó por el auge de la ilustración y los cambios en las estructuras sociales." corresponde a:',
+              opciones:['Topografía','Cronografía','Prosopografía','Retrato'],
+              correcta:1 },
+            { pregunta:'¿Qué tipo de descripción se usa en un informe de laboratorio que detalla las propiedades de una sustancia?',
+              opciones:['Subjetiva','Objetiva o técnica','Literaria','Poética'],
+              correcta:1 }
+        ]},
+        { id:9, titulo:'Reto 9: Coherencia y cohesión en la descripción', preguntas:[
+            { pregunta:'¿Qué elemento es clave para que una descripción sea coherente?',
+              opciones:['La acumulación de datos sin orden','La selección y organización jerárquica de la información','El uso de palabras rebuscadas','La repetición de ideas'],
+              correcta:1 },
+            { pregunta:'¿Qué recurso ayuda a mantener la cohesión en un texto descriptivo?',
+              opciones:['El uso de conectores espaciales (a la derecha, al fondo, etc.)','La falta de adjetivos','La ausencia de signos de puntuación','El cambio constante de tema'],
+              correcta:0 },
+            { pregunta:'¿Cuál de los siguientes es un principio de una descripción efectiva?',
+              opciones:['Precisión, claridad y coherencia','Ambigüedad','Subjetividad extrema','Irrelevancia'],
+              correcta:0 },
+            { pregunta:'¿Qué se debe evitar para no caer en monotonía descriptiva?',
+              opciones:['Usar verbos precisos y variados','Abusar de verbos genéricos como ser, estar, haber, tener','Incluir comparaciones','Utilizar adjetivos calificativos'],
+              correcta:1 },
+            { pregunta:'¿Cómo se logra que el lector obtenga una "imagen mental" precisa?',
+              opciones:['Describiendo con exactitud y seleccionando rasgos significativos','Escribiendo oraciones muy largas','Usando tecnicismos complejos','Omitiendo detalles'],
+              correcta:0 }
+        ]},
+        { id:10, titulo:'Reto 10: Aplicación y transferencia', preguntas:[
+            { pregunta:'¿Qué competencia transversal desarrolla el dominio de la descripción?',
+              opciones:['La habilidad para mentir','La capacidad de observar, procesar y comunicar la realidad de forma estructurada','La memoria fotográfica','La rapidez para leer'],
+              correcta:1 },
+            { pregunta:'¿Por qué se dice que la descripción es una "herramienta gnoseológica"?',
+              opciones:['Porque permite tomar conciencia del medio y compartir esa visión','Porque es un simple adorno lingüístico','Porque solo sirve en literatura','Porque no tiene base teórica'],
+              correcta:0 },
+            { pregunta:'¿Cuál es el mayor desafío para el estudiante universitario al describir?',
+              opciones:['Superar la pobreza léxica y la monotonía descriptiva','Escribir textos muy largos','Usar muchas metáforas','Evitar los adjetivos'],
+              correcta:0 },
+            { pregunta:'¿Cómo se relaciona la descripción con la ética profesional?',
+              opciones:['Permite representar la realidad con rigor y veracidad, esencial en informes y manuales','No tiene relación','Solo importa en carreras artísticas','Es opcional'],
+              correcta:0 },
+            { pregunta:'¿Qué significa "tomar de la mano" al lector en una descripción?',
+              opciones:['Guiar al lector a través de la descripción usando técnicas como el travelling','Ignorar al lector','Usar lenguaje técnico incomprensible','Describir sin orden'],
+              correcta:0 }
+        ]}
+    ];
+
+    // ============================================================
+    //  ESTADO GLOBAL
+    // ============================================================
+    let estudiantes = JSON.parse(localStorage.getItem('estudiantes')) || [];
+    let docenteActual = null;
+    let estudianteActual = null;
+    let actividadActual = null;
+    let timerInterval = null;
+    // DURACIÓN: 6 minutos = 360 segundos
+    const TIEMPO_TOTAL = 360;
+    let tiempoRestante = TIEMPO_TOTAL;
+    let penalizacionesActividad = 0;
+    let respuestasActividad = [];
+    let overlayVisible = false;
+    let actividadEnCurso = false;
+    let intentoActual = 1;
+
+    // ============================================================
+    //  SISTEMA ANTI-FRAUDE
+    // ============================================================
+    function initFraudDetection() {
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden && actividadEnCurso && !overlayVisible) registrarFraude();
+        });
+        window.addEventListener('blur', () => {
+            if (actividadEnCurso && !document.hidden && !overlayVisible) registrarFraude();
+        });
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('copy', e => e.preventDefault());
+        document.addEventListener('paste', e => e.preventDefault());
+        document.addEventListener('keydown', (e) => {
+            if (actividadEnCurso && (e.ctrlKey || e.metaKey)) {
+                const key = e.key.toLowerCase();
+                if (['c','u','a','s','p'].includes(key)) { e.preventDefault(); registrarFraude(); }
+            }
+            if (e.key === 'F12' && actividadEnCurso) { e.preventDefault(); registrarFraude(); }
+        });
+    }
+    function registrarFraude() {
+        if (!actividadEnCurso) return;
+        penalizacionesActividad++;
+        overlayVisible = true;
+        document.getElementById('penalty-count-overlay').textContent = penalizacionesActividad;
+        document.getElementById('act-penalty').textContent = penalizacionesActividad;
+        document.getElementById('fraud-overlay').classList.add('visible');
+    }
+    function cerrarOverlay() {
+        document.getElementById('fraud-overlay').classList.remove('visible');
+        overlayVisible = false;
+        window.focus();
+    }
+
+    // ============================================================
+    //  NAVEGACIÓN
+    // ============================================================
+    function mostrarPantalla(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        const badge = document.getElementById('header-user');
+        if (id === 'screen-panel-estudiante' && estudianteActual) badge.textContent = `👤 ${estudianteActual.nombres} ${estudianteActual.apellidos}`;
+        else if (id === 'screen-panel-docente' && docenteActual) badge.textContent = `👨‍🏫 ${docenteActual.nombre}`;
+        else if (id === 'screen-actividad') badge.textContent = '⏳ Actividad en curso';
+        else badge.textContent = 'Bienvenido';
+        window.scrollTo({ top:0, behavior:'smooth' });
+    }
+    function mostrarRegistro(rol) {
+        if (rol === 'estudiante') mostrarPantalla('screen-registro-estudiante');
+        else mostrarPantalla('screen-registro-docente');
+    }
+
+    // ============================================================
+    //  REGISTROS
+    // ============================================================
+    function registrarEstudiante(e) {
+        e.preventDefault();
+        const nombres = document.getElementById('est-nombres').value.trim();
+        const apellidos = document.getElementById('est-apellidos').value.trim();
+        const grado = document.getElementById('est-grado').value;
+        const genero = document.getElementById('est-genero').value;
+        const institucion = document.getElementById('est-institucion').value;
+        if (!nombres || !apellidos || !grado || !genero || !institucion) { alert('Completa todos los campos.'); return; }
+        let existente = estudiantes.find(e => e.nombres === nombres && e.apellidos === apellidos && e.institucion === institucion);
+        if (existente) estudianteActual = existente;
+        else {
+            estudianteActual = { id:Date.now(), nombres, apellidos, grado, genero, institucion, actividades:{}, intentos:{} };
+            estudiantes.push(estudianteActual);
+            localStorage.setItem('estudiantes', JSON.stringify(estudiantes));
+        }
+        mostrarPantalla('screen-panel-estudiante');
+        cargarPanelEstudiante();
+    }
+    function registrarDocente(e) {
+        e.preventDefault();
+        const nombre = document.getElementById('doc-nombre').value.trim();
+        const correo = document.getElementById('doc-correo').value.trim();
+        if (!nombre || !correo) { alert('Completa todos los campos.'); return; }
+        if (!correo.endsWith('@unad.edu.co')) { alert('El correo debe ser @unad.edu.co'); return; }
+        docenteActual = { nombre, correo };
+        let docentesGuardados = JSON.parse(localStorage.getItem('docentes')) || [];
+        if (!docentesGuardados.find(d => d.correo === correo)) { docentesGuardados.push(docenteActual); localStorage.setItem('docentes', JSON.stringify(docentesGuardados)); }
+        mostrarPantalla('screen-panel-docente');
+        actualizarDashboard();
+    }
+
+    // ============================================================
+    //  PANEL ESTUDIANTE
+    // ============================================================
+    function cargarPanelEstudiante() {
+        const lista = document.getElementById('actividades-lista');
+        lista.innerHTML = '';
+        ACTIVIDADES.forEach((act) => {
+            const realizada = estudianteActual.actividades && estudianteActual.actividades[act.id];
+            const intentosUsados = (estudianteActual.intentos && estudianteActual.intentos[act.id]) || 0;
+            const puedeIntentar = intentosUsados < 2;
+            const card = document.createElement('div');
+            card.className = 'glass-card';
+            card.style.padding = '24px';
+            let estadoHtml = '';
+            if (realizada) {
+                const nota = estudianteActual.actividades[act.id].nota;
+                estadoHtml = `<p style="color:var(--unad-green-light);"><i class="fas fa-check-circle"></i> Nota: ${nota.toFixed(1)} (intento ${estudianteActual.actividades[act.id].intento})</p>`;
+            }
+            let botonHtml = '';
+            if (puedeIntentar) {
+                const texto = intentosUsados === 0 ? '▶️ Iniciar' : '🔄 Segundo intento';
+                botonHtml = `<button class="btn btn-primary mt-16 w-full" onclick="iniciarActividad(${act.id})">${texto}</button>`;
+            } else {
+                botonHtml = `<button class="btn btn-outline mt-16 w-full" disabled><i class="fas fa-lock"></i> Intentos agotados</button>`;
+            }
+            card.innerHTML = `
+                <h3 style="color:var(--unad-green-light);">${act.titulo}</h3>
+                <p style="opacity:0.6; font-size:0.9rem;">${act.preguntas.length} preguntas · 6 min · Intentos: ${intentosUsados}/2</p>
+                ${estadoHtml}
+                ${botonHtml}
+            `;
+            lista.appendChild(card);
+        });
+        const container = document.getElementById('resultado-estudiante');
+        const acts = estudianteActual.actividades || {};
+        const ids = Object.keys(acts);
+        if (ids.length > 0) {
+            let promedio = ids.reduce((sum, id) => sum + acts[id].nota, 0) / ids.length;
+            let html = `<div class="glass-card mt-32" style="padding:28px;"><h3><i class="fas fa-chart-line"></i> Resumen de rendimiento</h3>`;
+            html += `<p><strong>Promedio:</strong> ${promedio.toFixed(1)} / 5.0</p>`;
+            html += `<p><strong>Actividades completadas:</strong> ${ids.length} de ${ACTIVIDADES.length}</p>`;
+            html += `<button class="btn btn-secondary mt-16" onclick="verInformeEstudiante()"><i class="fas fa-file-alt"></i> Ver informe detallado</button>`;
+            html += `</div>`;
+            container.innerHTML = html;
+        } else {
+            container.innerHTML = `<p style="opacity:0.5; margin-top:20px;">Completa al menos una actividad para ver tu rendimiento.</p>`;
+        }
+    }
+
+    // ============================================================
+    //  INICIAR ACTIVIDAD
+    // ============================================================
+    function iniciarActividad(id) {
+        const actividad = ACTIVIDADES.find(a => a.id === id);
+        if (!actividad) return;
+        if (!estudianteActual.intentos) estudianteActual.intentos = {};
+        if (!estudianteActual.intentos[id]) estudianteActual.intentos[id] = 0;
+        if (estudianteActual.intentos[id] >= 2) { alert('Has agotado tus 2 intentos para esta actividad.'); return; }
+        estudianteActual.intentos[id]++;
+        intentoActual = estudianteActual.intentos[id];
+        localStorage.setItem('estudiantes', JSON.stringify(estudiantes));
+
+        actividadActual = actividad;
+        penalizacionesActividad = 0;
+        respuestasActividad = [];
+        tiempoRestante = TIEMPO_TOTAL;
+        actividadEnCurso = true;
+        overlayVisible = false;
+        document.getElementById('fraud-overlay').classList.remove('visible');
+        document.getElementById('act-penalty').textContent = '0';
+        document.getElementById('penalty-count-overlay').textContent = '0';
+        document.getElementById('act-intento-label').textContent = `Intento ${intentoActual}/2`;
+        document.getElementById('act-timer').textContent = '06:00';
+        document.getElementById('act-progress').style.width = '100%';
+
+        mostrarPantalla('screen-actividad');
+        document.getElementById('act-titulo').textContent = actividad.titulo;
+        renderPreguntas(actividad);
+        iniciarTemporizador();
+    }
+
+    function renderPreguntas(actividad) {
+        const container = document.getElementById('act-preguntas');
+        container.innerHTML = '';
+        actividad.preguntas.forEach((p, idx) => {
+            const div = document.createElement('div');
+            div.className = 'question-box';
+            div.innerHTML = `
+                <p style="font-weight:600; margin-bottom:12px; font-size:1.05rem;">${idx+1}. ${p.pregunta}</p>
+                <div class="options-grid" data-pregunta="${idx}">
+                    ${p.opciones.map((opt, i) => `
+                        <button class="option-btn" data-idx="${i}" onclick="seleccionarOpcion(${idx}, ${i})">${opt}</button>
+                    `).join('')}
+                </div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function seleccionarOpcion(pregIdx, optIdx) {
+        const btns = document.querySelectorAll(`.options-grid[data-pregunta="${pregIdx}"] .option-btn`);
+        btns.forEach(b => b.disabled = true);
+        const correcta = actividadActual.preguntas[pregIdx].correcta;
+        btns.forEach((b, i) => {
+            if (i === correcta) b.classList.add('correct');
+            if (i === optIdx && i !== correcta) b.classList.add('wrong');
+        });
+        respuestasActividad[pregIdx] = optIdx;
+    }
+
+    function iniciarTemporizador() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            tiempoRestante--;
+            const min = Math.floor(tiempoRestante/60);
+            const seg = tiempoRestante%60;
+            document.getElementById('act-timer').textContent = `${String(min).padStart(2,'0')}:${String(seg).padStart(2,'0')}`;
+            document.getElementById('act-progress').style.width = (tiempoRestante/TIEMPO_TOTAL)*100 + '%';
+            if (tiempoRestante <= 0) {
+                clearInterval(timerInterval);
+                alert('⏰ Tiempo agotado. Se enviarán las respuestas actuales.');
+                enviarActividad();
+            }
+        }, 1000);
+    }
+
+    function salirActividad() {
+        if (confirm('¿Seguro que deseas salir? Perderás el progreso.')) {
+            clearInterval(timerInterval);
+            actividadEnCurso = false;
+            mostrarPantalla('screen-panel-estudiante');
+            cargarPanelEstudiante();
+        }
+    }
+
+    // ============================================================
+    //  ENVIAR ACTIVIDAD
+    // ============================================================
+    function enviarActividad() {
+        if (!actividadActual) return;
+        clearInterval(timerInterval);
+        actividadEnCurso = false;
+        const preguntas = actividadActual.preguntas;
+        let aciertos = 0;
+        preguntas.forEach((p, idx) => {
+            if (respuestasActividad[idx] !== undefined && respuestasActividad[idx] === p.correcta) aciertos++;
+        });
+        let notaBase = (aciertos / preguntas.length) * 100;
+        let penalizacion = penalizacionesActividad * 5;
+        let notaFinal = Math.max(0, notaBase - penalizacion);
+        let notaEscala = 1 + (notaFinal / 100) * 4;
+        notaEscala = Math.round(notaEscala * 10) / 10;
+
+        if (!estudianteActual.actividades) estudianteActual.actividades = {};
+        const idAct = actividadActual.id;
+        const registroActual = { respuestas:respuestasActividad, nota:notaEscala, penalizaciones:penalizacionesActividad, tiempo:TIEMPO_TOTAL - tiempoRestante, intento:intentoActual };
+        if (estudianteActual.actividades[idAct]) {
+            if (notaEscala > estudianteActual.actividades[idAct].nota) {
+                estudianteActual.actividades[idAct] = registroActual;
+            }
+        } else {
+            estudianteActual.actividades[idAct] = registroActual;
+        }
+        localStorage.setItem('estudiantes', JSON.stringify(estudiantes));
+        alert(`✅ Actividad completada.\nAciertos: ${aciertos}/${preguntas.length}\nPenalizaciones: ${penalizacionesActividad}\nNota final: ${notaEscala.toFixed(1)} / 5.0`);
+        mostrarPantalla('screen-panel-estudiante');
+        cargarPanelEstudiante();
+    }
+
+    // ============================================================
+    //  INFORME ESTUDIANTE
+    // ============================================================
+    function verInformeEstudiante() {
+        const acts = estudianteActual.actividades || {};
+        const ids = Object.keys(acts);
+        if (ids.length === 0) { alert('No has completado ninguna actividad.'); return; }
+        let html = `<div style="background:rgba(255,255,255,0.03); padding:20px; border-radius:16px;">`;
+        html += `<h4 style="color:var(--unad-green-light);">📊 Informe de ${estudianteActual.nombres} ${estudianteActual.apellidos}</h4>`;
+        html += `<p><strong>Institución:</strong> ${estudianteActual.institucion} · <strong>Grado:</strong> ${estudianteActual.grado}</p>`;
+        let total = 0;
+        ids.forEach(id => {
+            const data = acts[id];
+            const actividad = ACTIVIDADES.find(a => a.id == id);
+            total += data.nota;
+            html += `<div style="margin-top:12px; border-top:1px solid rgba(255,255,255,0.05); padding-top:12px;">`;
+            html += `<strong>${actividad ? actividad.titulo : 'Actividad '+id}</strong>`;
+            html += `<p>Nota: ${data.nota.toFixed(1)} · Penalizaciones: ${data.penalizaciones} · Intento: ${data.intento} · Tiempo: ${Math.floor(data.tiempo/60)}m ${data.tiempo%60}s</p>`;
+            html += `</div>`;
+        });
+        const promedio = total / ids.length;
+        html += `<div style="margin-top:16px; padding:12px; background:rgba(255,255,255,0.05); border-radius:8px;"><strong>Promedio general: ${promedio.toFixed(1)} / 5.0</strong></div>`;
+        const fortalezas = ['Reconocimiento de tipos de descripción', 'Identificación de descripción objetiva vs subjetiva'];
+        const debilidades = ['Aplicación del modelo de Adam', 'Organización espacial y perspectiva'];
+        html += `<div style="margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:16px;">`;
+        html += `<div style="background:rgba(45,155,94,0.1); padding:12px; border-radius:8px;"><strong style="color:#b8f0c0;">✅ Fortalezas</strong><ul style="margin-top:8px; padding-left:20px;">`;
+        fortalezas.forEach(f => html += `<li>${f}</li>`);
+        html += `</ul></div>`;
+        html += `<div style="background:rgba(231,76,60,0.1); padding:12px; border-radius:8px;"><strong style="color:#f5b7b1;">📉 Debilidades</strong><ul style="margin-top:8px; padding-left:20px;">`;
+        debilidades.forEach(d => html += `<li>${d}</li>`);
+        html += `</ul></div></div>`;
+        html += `<div style="margin-top:16px; background:rgba(241,196,15,0.1); padding:12px; border-radius:8px;">`;
+        html += `<strong style="color:#f1c40f;">💡 Plan de mejora</strong><p style="margin-top:8px;">Revisa los conceptos de anclaje, aspectualización, puesta en relación y tematización. Practica con descripciones de lugares y personas usando diferentes perspectivas.</p>`;
+        html += `</div>`;
+        html += `<button class="btn btn-primary mt-16" onclick="document.getElementById('informe-contenido').innerHTML = ''; document.getElementById('informe-estudiante').classList.add('hidden');"><i class="fas fa-times"></i> Cerrar informe</button>`;
+        html += `</div>`;
+        document.getElementById('informe-contenido').innerHTML = html;
+        document.getElementById('informe-estudiante').classList.remove('hidden');
+        document.getElementById('informe-estudiante').scrollIntoView({ behavior:'smooth' });
+    }
+
+    // ============================================================
+    //  PANEL DOCENTE
+    // ============================================================
+    function actualizarDashboard() {
+        const filtroInst = document.getElementById('filtro-institucion').value;
+        const filtroGrado = document.getElementById('filtro-grado').value;
+        const filtroGenero = document.getElementById('filtro-genero').value;
+        let filtrados = estudiantes.filter(e => {
+            if (filtroInst !== 'Todas' && e.institucion !== filtroInst) return false;
+            if (filtroGrado !== 'Todos' && e.grado !== filtroGrado) return false;
+            if (filtroGenero !== 'Todos' && e.genero !== filtroGenero) return false;
+            return true;
+        });
+        const totalEst = filtrados.length;
+        let promedios = filtrados.map(e => {
+            const acts = e.actividades || {};
+            const ids = Object.keys(acts);
+            if (ids.length === 0) return 0;
+            return ids.reduce((sum, id) => sum + acts[id].nota, 0) / ids.length;
+        });
+        const promedioGeneral = promedios.length > 0 ? promedios.reduce((a,b)=>a+b,0)/promedios.length : 0;
+        const aprobados = promedios.filter(p => p >= 3.0).length;
+        const pctAprobados = promedios.length > 0 ? Math.round((aprobados/promedios.length)*100) : 0;
+        document.getElementById('kpi-estudiantes').textContent = totalEst;
+        document.getElementById('kpi-promedio').textContent = promedioGeneral.toFixed(1);
+        document.getElementById('kpi-aprobados').textContent = pctAprobados + '%';
+
+        const tbody = document.getElementById('tbody-estudiantes');
+        tbody.innerHTML = '';
+        filtrados.forEach(e => {
+            const acts = e.actividades || {};
+            const notas = [1,2,3,4,5,6,7,8,9,10].map(id => acts[id] ? acts[id].nota : '-');
+            const prom = notas.filter(n => n !== '-').length > 0 ?
+                (notas.filter(n => n !== '-').reduce((a,b) => a+b,0) / notas.filter(n => n !== '-').length) : '-';
+            const penal = Object.values(acts).reduce((s,a) => s + (a.penalizaciones||0), 0);
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><strong>${e.nombres} ${e.apellidos}</strong></td>
+                <td>${e.institucion}</td>
+                <td>${e.grado}</td>
+                <td>${e.genero}</td>
+                ${notas.map(n => `<td>${n}</td>`).join('')}
+                <td>${typeof prom === 'number' ? prom.toFixed(1) : '-'}</td>
+                <td>${penal}</td>
+                <td><button class="btn btn-outline" style="padding:4px 12px; font-size:0.8rem;" onclick="verInformeDocente(${e.id})"><i class="fas fa-eye"></i> Ver</button></td>
+            `;
+            tbody.appendChild(tr);
+        });
+        dibujarGrafico('chart-institucion', 'Institución', filtrados, 'institucion');
+        dibujarGrafico('chart-grado', 'Grado', filtrados, 'grado');
+        dibujarGrafico('chart-genero', 'Género', filtrados, 'genero');
+        dibujarDistribucion(filtrados);
+    }
+
+    function dibujarGrafico(canvasId, label, datos, campo) {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext('2d');
+        const w = canvas.parentElement.clientWidth || 300;
+        canvas.width = w; canvas.height = 150;
+        const grupos = {};
+        datos.forEach(e => {
+            const key = e[campo] || 'N/A';
+            if (!grupos[key]) grupos[key] = { sum:0, count:0 };
+            const acts = e.actividades || {};
+            const ids = Object.keys(acts);
+            if (ids.length === 0) return;
+            const prom = ids.reduce((s,id) => s + acts[id].nota, 0) / ids.length;
+            grupos[key].sum += prom;
+            grupos[key].count++;
+        });
+        const keys = Object.keys(grupos);
+        const promedios = keys.map(k => grupos[k].count > 0 ? grupos[k].sum/grupos[k].count : 0);
+        const max = Math.max(...promedios, 1);
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        const barWidth = Math.min(60, (canvas.width-40)/keys.length);
+        const offset = (canvas.width - (barWidth*keys.length + (keys.length-1)*10)) / 2;
+        keys.forEach((k,i) => {
+            const x = offset + i*(barWidth+10);
+            const height = (promedios[i]/5)*100;
+            const y = canvas.height - 20 - height;
+            ctx.fillStyle = i%2===0 ? '#2d9b5e' : '#e67e22';
+            ctx.fillRect(x,y,barWidth,height);
+            ctx.fillStyle = '#b0c4d9';
+            ctx.font = '10px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText(k, x+barWidth/2, canvas.height-4);
+            ctx.fillText(promedios[i].toFixed(1), x+barWidth/2, y-6);
+        });
+    }
+
+    function dibujarDistribucion(datos) {
+        const canvas = document.getElementById('chart-distribucion');
+        const ctx = canvas.getContext('2d');
+        const w = canvas.parentElement.clientWidth || 300;
+        canvas.width = w; canvas.height = 150;
+        const rangos = {'1.0-2.0':0, '2.1-3.0':0, '3.1-4.0':0, '4.1-5.0':0};
+        datos.forEach(e => {
+            const acts = e.actividades || {};
+            const ids = Object.keys(acts);
+            if (ids.length === 0) return;
+            const prom = ids.reduce((s,id) => s + acts[id].nota, 0) / ids.length;
+            if (prom >= 1 && prom <= 2) rangos['1.0-2.0']++;
+            else if (prom > 2 && prom <= 3) rangos['2.1-3.0']++;
+            else if (prom > 3 && prom <= 4) rangos['3.1-4.0']++;
+            else if (prom > 4 && prom <= 5) rangos['4.1-5.0']++;
+        });
+        const keys = Object.keys(rangos);
+        const valores = keys.map(k => rangos[k]);
+        const max = Math.max(...valores, 1);
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        const barWidth = Math.min(50, (canvas.width-40)/keys.length);
+        const offset = (canvas.width - (barWidth*keys.length + (keys.length-1)*10)) / 2;
+        const colores = ['#c0392b','#e67e22','#f1c40f','#2d9b5e'];
+        keys.forEach((k,i) => {
+            const x = offset + i*(barWidth+10);
+            const height = (valores[i]/max)*100;
+            const y = canvas.height - 20 - height;
+            ctx.fillStyle = colores[i%colores.length];
+            ctx.fillRect(x,y,barWidth,height);
+            ctx.fillStyle = '#b0c4d9';
+            ctx.font = '9px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText(k, x+barWidth/2, canvas.height-4);
+            ctx.fillText(valores[i], x+barWidth/2, y-6);
+        });
+    }
+
+    function verInformeDocente(id) {
+        const est = estudiantes.find(e => e.id === id);
+        if (!est) return;
+        const acts = est.actividades || {};
+        const ids = Object.keys(acts);
+        if (ids.length === 0) { alert('Este estudiante aún no ha completado actividades.'); return; }
+        let html = `<div style="background:rgba(255,255,255,0.03); padding:20px; border-radius:16px;">`;
+        html += `<h4 style="color:var(--unad-orange);">📄 Informe de ${est.nombres} ${est.apellidos}</h4>`;
+        html += `<p><strong>Institución:</strong> ${est.institucion} · <strong>Grado:</strong> ${est.grado} · <strong>Género:</strong> ${est.genero}</p>`;
+        let total = 0;
+        ids.forEach(idAct => {
+            const data = acts[idAct];
+            const actividad = ACTIVIDADES.find(a => a.id == idAct);
+            total += data.nota;
+            html += `<div style="margin-top:12px; border-top:1px solid rgba(255,255,255,0.05); padding-top:12px;">`;
+            html += `<strong>${actividad ? actividad.titulo : 'Actividad '+idAct}</strong>`;
+            html += `<p>Nota: ${data.nota.toFixed(1)} · Penalizaciones: ${data.penalizaciones} · Intento: ${data.intento} · Tiempo: ${Math.floor(data.tiempo/60)}m ${data.tiempo%60}s</p>`;
+            html += `</div>`;
+        });
+        const promedio = total / ids.length;
+        html += `<div style="margin-top:16px; padding:12px; background:rgba(255,255,255,0.05); border-radius:8px;"><strong>Promedio general: ${promedio.toFixed(1)} / 5.0</strong></div>`;
+        const fortalezas = promedio >= 3.5 ? ['Buen desempeño en tipos de descripción', 'Capacidad para diferenciar objetiva y subjetiva'] : ['Reconocimiento básico de clases de descripción'];
+        const debilidades = promedio < 3.5 ? ['Dificultad en la estructura de Adam', 'Falta de precisión en organización espacial'] : ['Puede profundizar en análisis crítico'];
+        html += `<div style="margin-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:16px;">`;
+        html += `<div style="background:rgba(45,155,94,0.1); padding:12px; border-radius:8px;"><strong style="color:#b8f0c0;">✅ Fortalezas</strong><ul style="margin-top:8px; padding-left:20px;">`;
+        fortalezas.forEach(f => html += `<li>${f}</li>`);
+        html += `</ul></div>`;
+        html += `<div style="background:rgba(231,76,60,0.1); padding:12px; border-radius:8px;"><strong style="color:#f5b7b1;">📉 Debilidades</strong><ul style="margin-top:8px; padding-left:20px;">`;
+        debilidades.forEach(d => html += `<li>${d}</li>`);
+        html += `</ul></div></div>`;
+        html += `<div style="margin-top:16px; background:rgba(241,196,15,0.1); padding:12px; border-radius:8px;">`;
+        html += `<strong style="color:#f1c40f;">💡 Plan de mejora</strong><p style="margin-top:8px;">Recomendación: revisar los materiales del módulo 4, practicar con ejercicios de anclaje y aspectualización, y realizar descripciones de objetos cotidianos.</p>`;
+        html += `</div>`;
+        html += `<button class="btn btn-secondary mt-16" onclick="document.getElementById('informe-contenido').innerHTML = ''; document.getElementById('informe-estudiante').classList.add('hidden');"><i class="fas fa-times"></i> Cerrar</button>`;
+        html += `</div>`;
+        document.getElementById('informe-contenido').innerHTML = html;
+        document.getElementById('informe-estudiante').classList.remove('hidden');
+        document.getElementById('informe-estudiante').scrollIntoView({ behavior:'smooth' });
+    }
+
+    // ============================================================
+    //  EXPORTAR NOTAS
+    // ============================================================
+    function exportarNotas() {
+        if (estudiantes.length === 0) { alert('No hay estudiantes registrados.'); return; }
+        let csv = 'Estudiante,Institución,Grado,Género,Act1,Act2,Act3,Act4,Act5,Act6,Act7,Act8,Act9,Act10,Promedio,Penalizaciones\n';
+        estudiantes.forEach(e => {
+            const acts = e.actividades || {};
+            const notas = [1,2,3,4,5,6,7,8,9,10].map(id => acts[id] ? acts[id].nota.toFixed(1) : '');
+            const prom = notas.filter(n => n !== '').length > 0 ?
+                (notas.filter(n => n !== '').reduce((a,b) => parseFloat(a)+parseFloat(b),0) / notas.filter(n => n !== '').length).toFixed(1) : '';
+            const penal = Object.values(acts).reduce((s,a) => s + (a.penalizaciones||0), 0);
+            csv += `${e.nombres} ${e.apellidos},${e.institucion},${e.grado},${e.genero},${notas.join(',')},${prom},${penal}\n`;
+        });
+        const blob = new Blob([csv], { type:'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'reporte_notas_texto_descriptivo.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        alert('📤 Archivo CSV generado. Puedes subirlo manualmente a Google Drive usando el enlace:\nhttps://drive.google.com/drive/folders/1JYX6_V3a76hVlYgrdMw8t5MGfa4sdGjHUI9xxs29yeAd9-pbjCabESlesOZzhcMIA1YJvr-l');
+    }
+
+    function cerrarSesion() {
+        if (confirm('¿Seguro que deseas cerrar sesión?')) {
+            estudianteActual = null; docenteActual = null;
+            actividadEnCurso = false;
+            clearInterval(timerInterval);
+            document.getElementById('fraud-overlay').classList.remove('visible');
+            mostrarPantalla('screen-role');
+        }
+    }
+
+    // ============================================================
+    //  INICIALIZACIÓN
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', function() {
+        initFraudDetection();
+        mostrarPantalla('screen-role');
+        estudiantes = JSON.parse(localStorage.getItem('estudiantes')) || [];
+        docentes = JSON.parse(localStorage.getItem('docentes')) || [];
+        // Asegurar que el timer se muestre correctamente
+        document.getElementById('act-timer').textContent = '06:00';
+    });
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+            if (document.getElementById('screen-panel-docente').classList.contains('active')) actualizarDashboard();
+        }, 400);
+    });
+    </script>
+</body>
+</html>
